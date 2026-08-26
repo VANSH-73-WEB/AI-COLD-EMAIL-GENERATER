@@ -25,7 +25,7 @@ const LandingPage = () => {
     ];
 
     return (
-        <div className="bg-black min-h-screen font-sans selection:bg-primary-100 selection:text-primary-900">
+        <div className="bg-white min-h-screen font-sans selection:bg-primary-100 selection:text-primary-900">
             {/* Navigation */}
             <nav className="border-b border-gray-100 bg-white/80 backdrop-blur-md fixed w-full z-50 transition-all">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
