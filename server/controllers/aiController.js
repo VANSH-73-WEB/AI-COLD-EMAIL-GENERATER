@@ -101,25 +101,36 @@ Return ONLY valid JSON.`;
 function wordCount(text) {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
-
 function extractJson(text) {
-  const jsonMatch = text.match(/\{[\s\S]*\}/);
-  return JSON.parse(jsonMatch ? jsonMatch[0] : text);
-}
+  if (!text || typeof text !== 'string' || !text.trim()) {
+    throw new Error('Groq returned an empty response');
+  }
 
+  try {
+    return JSON.parse(text.trim());
+  } catch (error) {
+    console.error('Raw Groq response:', JSON.stringify(text));
+    throw new Error(`Invalid JSON from Groq: ${error.message}`);
+  }
+}
 async function callGroq(groqApiKey, userPrompt, temperature) {
   const aiResponse = await axios.post(
     'https://api.groq.com/openai/v1/chat/completions',
     {
       // llama-3.3-70b-versatile was deprecated/shut down by Groq (Aug 2026).
       // openai/gpt-oss-120b is Groq's recommended replacement for it.
+      // It's a reasoning model — it can spend tokens on internal reasoning
+      // before writing the final answer, so max_tokens needs real headroom
+      // or the JSON output gets cut off mid-object (causing parse errors).
       model: 'openai/gpt-oss-120b',
       messages: [
         { role: 'system', content: SYSTEM_PROMPT },
         { role: 'user', content: userPrompt }
       ],
       temperature,
-      max_tokens: 1024
+      max_tokens: 2048,
+      reasoning_effort: 'low',
+      response_format: { type: 'json_object' }
     },
     {
       headers: {
@@ -138,7 +149,12 @@ async function callGroq(groqApiKey, userPrompt, temperature) {
     throw new Error('Invalid response from Groq API');
   }
 
-  return aiResponse.data.choices[0].message.content;
+  const choice = aiResponse.data.choices[0];
+  if (choice.finish_reason === 'length') {
+    console.warn('Groq response was truncated by max_tokens (finish_reason: length)');
+  }
+
+  return choice.message.content;
 }
 
 exports.generateEmail = async (req, res) => {
