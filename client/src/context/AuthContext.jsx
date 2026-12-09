@@ -25,7 +25,6 @@ export const AuthProvider = ({ children }) => {
         localStorage.setItem('token', userData.token);
         setUser(userData);
     };
-
     const logout = () => {
         localStorage.removeItem('userInfo');
         localStorage.removeItem('token');
