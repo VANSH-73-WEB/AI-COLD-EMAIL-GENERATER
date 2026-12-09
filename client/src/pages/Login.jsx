@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import api from '../utils/api';
@@ -71,7 +71,7 @@ const Login = () => {
                     </form>
 
                     <div className="mt-6 text-center text-sm">
-                        <span className="text-gray-600">Don't have an account? </span>
+                        <span className="text-gray-600">Don&apos;t have an account? </span>
                         <Link to="/signup" className="font-medium text-primary-600 hover:text-primary-500">
                             Sign up
                         </Link>

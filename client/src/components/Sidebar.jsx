@@ -1,6 +1,6 @@
-import React from 'react';
+
 import { NavLink } from 'react-router-dom';
-import { DocumentTextIcon, HomeIcon } from '@heroicons/react/24/outline';
+import { HomeIcon } from '@heroicons/react/24/outline';
 
 const Sidebar = () => {
     return (

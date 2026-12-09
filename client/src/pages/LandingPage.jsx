@@ -76,7 +76,7 @@ const LandingPage = () => {
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-indigo-600">Actually Get Replies</span>
                     </h1>
                     <p className="mt-6 text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                        Stop wasting hours drafting outreach. Enter your prospect's context, and let our AI generate the perfect structured sequence. Email, Follow-up, and LinkedIn DM all at once.
+                       Stop wasting hours drafting outreach. Enter your prospect&apos;s context, and let our AI generate the perfect structured sequence. Email, Follow-up, and LinkedIn DM all at once.
                     </p>
                     <div className="mt-10 flex justify-center gap-x-6">
                         <Link
